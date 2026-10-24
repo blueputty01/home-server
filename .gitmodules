@@ -1,3 +1,6 @@
 [submodule "apps/server_stats/src"]
 	path = apps/server_stats/src
 	url = https://github.com/blueputty01/server_stats
+[submodule "apps/utils/src"]
+	path = apps/utils/src
+	url = github:blueputty01/web-utils.git
