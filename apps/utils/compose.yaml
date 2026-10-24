@@ -1,0 +1,27 @@
+include:
+  - ./src/compose.yaml
+
+services:
+  tailscale:
+    extends:
+      file: ../../shared/tailscale.yaml
+      service: tailscale
+    hostname: utils
+    networks:
+      - public
+  worker:
+    volumes:
+      - ${SSD_DATA_LOC:?error}/${COMPOSE_PROJECT_NAME}/audio-work:/work
+  diarization:
+    volumes:
+      - ${SSD_DATA_LOC:?error}/${COMPOSE_PROJECT_NAME}/audio-work:/work:ro
+      - ${SSD_DATA_LOC:?error}/${COMPOSE_PROJECT_NAME}/diarization-cache:/home/app/.cache
+  postgres:
+    volumes:
+      - ${SSD_DATA_LOC:?error}/${COMPOSE_PROJECT_NAME}/postgres-data:/var/lib/postgresql/data
+  object-store:
+    volumes:
+      - ${SSD_DATA_LOC:?error}/${COMPOSE_PROJECT_NAME}/object-data:/data
+
+volumes: !reset {}
+
