@@ -1,6 +1,10 @@
 [submodule "apps/server_stats/src"]
 	path = apps/server_stats/src
-	url = https://github.com/blueputty01/server_stats
+	url = git@github.com:blueputty01/server_stats.git
 [submodule "apps/utils/src"]
 	path = apps/utils/src
-	url = github:blueputty01/web-utils.git
+	url = git@github.com:blueputty01/web-utils.git
+[submodule "apps/plaid"]
+	path = apps/plaid
+	url = github:blueputty01/plaid-importer-actual-budget.git
+	branch = main
